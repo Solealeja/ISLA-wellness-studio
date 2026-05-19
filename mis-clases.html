@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Clases — ISLA Wellness</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:#fcf9f7;-webkit-font-smoothing:antialiased;}
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+  .card{transition:all .2s;}
+  .card:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(116,88,83,.1);}
+  .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:50px;font-size:14px;font-weight:600;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;}
+  .toast.show{opacity:1;}
+  .toast.success{background:#745853;color:#fff;}
+  .toast.error{background:#ba1a1a;color:#fff;}
+</style>
+</head>
+<body class="min-h-screen pb-24">
+
+<div id="toast" class="toast"></div>
+<script src="isla-data.js"></script>
+<script src="isla-nav.js"></script>
+<script>
+  const sess = ISLA.requireLogin();
+  document.addEventListener('DOMContentLoaded', () => {
+    renderTopBar();
+    renderBottomNav('misclases');
+    renderPage();
+  });
+
+  function renderPage() {
+    const bookings = ISLA.getBookings(sess.phone);
+    const allClasses = ISLA.getClasses();
+    const myClasses = bookings.map(b => allClasses.find(c => c.id === b.classId)).filter(Boolean);
+
+    document.getElementById('content').innerHTML = `
+      <div class="mb-8">
+        <p class="text-[10px] font-bold text-[#745853] uppercase tracking-[.2em] mb-1">Tus Reservas</p>
+        <h1 class="font-serif text-2xl md:text-3xl text-[#1b1c1b]">Mis Clases</h1>
+      </div>
+
+      ${myClasses.length === 0 ? `
+        <div class="flex flex-col items-center justify-center py-20 text-center">
+          <span class="material-symbols-outlined text-[64px] text-[#d3c3c0] mb-4">calendar_today</span>
+          <h3 class="font-serif text-xl text-[#1b1c1b] mb-2">Sin clases agendadas</h3>
+          <p class="text-[#504442] text-sm mb-6">Explora el horario y agenda tu primera clase</p>
+          <a href="explorar.html" class="bg-[#745853] text-white px-8 py-3 rounded-full text-sm font-bold uppercase tracking-wider hover:brightness-110 transition-all">
+            Explorar Clases
+          </a>
+        </div>` : `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${myClasses.map(cls => `
+            <div class="card bg-white rounded-2xl border border-[#d3c3c0]/50 p-5 shadow-sm">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
+                  <img src="${cls.instructorPhoto}" alt="${cls.instructor}" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-grow">
+                  <p class="text-[10px] font-bold text-[#745853] uppercase tracking-[.15em]">${cls.tag}</p>
+                  <h3 class="font-serif text-lg text-[#1b1c1b] leading-tight">${cls.name.toUpperCase()}</h3>
+                  <p class="text-[#504442] text-xs mt-0.5">Con ${cls.instructor}</p>
+                </div>
+              </div>
+              <div class="mt-4 pt-4 border-t border-[#f0edeb] flex items-center justify-between">
+                <div class="flex items-center gap-4 text-xs text-[#504442]">
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">schedule</span>${cls.time}</span>
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">today</span>${cls.days}</span>
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">timer</span>${cls.duration} min</span>
+                </div>
+                <button onclick="cancelClass('${cls.id}')"
+                  class="text-[10px] font-bold text-[#ba1a1a] uppercase tracking-wider hover:underline transition-all">
+                  Cancelar
+                </button>
+              </div>
+            </div>`).join('')}
+        </div>
+        <div class="mt-6 text-center">
+          <a href="explorar.html" class="text-sm font-bold text-[#745853] hover:underline">+ Agendar más clases</a>
+        </div>`}`;
+  }
+
+  function showToast(msg, type='success') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + type;
+    setTimeout(() => t.className = 'toast ' + type, 2500);
+  }
+
+  function cancelClass(classId) {
+    if (!confirm('¿Cancelar esta clase?')) return;
+    ISLA.cancelBooking(sess.phone, classId);
+    showToast('Clase cancelada.', 'error');
+    renderPage();
+  }
+</script>
+
+<main class="px-5 md:px-16 pt-4 pb-24 max-w-4xl mx-auto">
+  <div id="content"></div>
+</main>
+
+</body>
+</html>

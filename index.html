@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISLA Wellness Studio — Iniciar Sesión</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: {
+        "primary":"#745853","primary-container":"#c9a6a0","on-primary":"#ffffff","on-primary-container":"#553b37",
+        "secondary":"#6b5b56","secondary-fixed":"#f4ded8","secondary-fixed-dim":"#d7c2bc",
+        "tertiary-fixed":"#f3deda","tertiary-fixed-dim":"#d6c2be",
+        "surface":"#fcf9f7","surface-container-low":"#f6f3f1","surface-container":"#f0edeb","surface-container-high":"#eae8e6",
+        "surface-container-lowest":"#ffffff","surface-container-highest":"#e5e2e0",
+        "on-surface":"#1b1c1b","on-surface-variant":"#504442",
+        "outline":"#827472","outline-variant":"#d3c3c0",
+        "error":"#ba1a1a","error-container":"#ffdad6",
+      },
+      fontFamily: { serif: ["Noto Serif"], sans: ["Plus Jakarta Sans"] },
+    }}
+  }
+</script>
+<style>
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #fcf9f7; -webkit-font-smoothing: antialiased; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+  .btn-primary { transition: all .25s; }
+  .btn-primary:hover { background: #745853; color: #fff; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(116,88,83,.25); }
+  .input-field:focus { box-shadow: 0 0 0 2px #c9a6a0; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .fade-up { animation: fadeUp .6s ease both; }
+  .fade-up-2 { animation: fadeUp .6s .15s ease both; }
+  .fade-up-3 { animation: fadeUp .6s .3s ease both; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); padding:12px 24px; border-radius:50px;
+    font-size:14px; font-weight:600; z-index:9999; opacity:0; transition:opacity .3s; pointer-events:none; }
+  .toast.show { opacity:1; }
+  .toast.error { background:#ba1a1a; color:#fff; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<main class="flex-grow flex items-center justify-center px-5 md:px-16 py-12">
+  <div class="w-full max-w-[420px] flex flex-col items-center">
+
+    <!-- Logo -->
+    <div class="mb-10 fade-up">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnuGHflH1DVrSq3Mri2UjSPH8f5PFxM5iYDzdOxQ0FZZxOVaFCSVc9QHUyJEe2lkPYCHNV_wwuTVOuoTY5eN8wHNya07LiDjz6fyQH3DBKEewZt_Pf8IctaE4gP_sa_WYokA-TrSDy-bwZERKyT-fu4xDmsw0dxEInozrs_K2F4dQz9a3b6o8DsGSdIyis4SLmkQok2Z1XyOo8g0XehM-MZL6-iSLmnE5G8BJwm3B7ab9jVBsrQ55anOVGwmRThKt06WzSGWo3rOI"
+           alt="ISLA Wellness" class="h-16 w-auto object-contain mx-auto">
+    </div>
+
+    <!-- Card -->
+    <div class="w-full space-y-8 fade-up-2">
+      <div class="text-center space-y-1">
+        <h1 class="font-serif text-3xl text-[#1b1c1b]">Bienvenido</h1>
+        <p class="text-[#504442] text-base">Tu santuario de paz te espera</p>
+      </div>
+
+      <div class="space-y-5">
+        <!-- Phone -->
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-[#6b5b56] uppercase tracking-widest block" for="phone">Número de Teléfono</label>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#827472] text-xl">phone</span>
+            <input id="phone" type="tel" placeholder="Ej. 0987654321"
+              class="input-field w-full bg-[#f6f3f1] border-none rounded-xl py-3.5 pl-12 pr-4 text-[#1b1c1b] placeholder:text-[#d3c3c0] outline-none transition-all">
+          </div>
+        </div>
+        <!-- Cedula -->
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-[#6b5b56] uppercase tracking-widest block" for="cedula">Número de Cédula</label>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#827472] text-xl">badge</span>
+            <input id="cedula" type="password" placeholder="Introduce tu identificación"
+              class="input-field w-full bg-[#f6f3f1] border-none rounded-xl py-3.5 pl-12 pr-4 text-[#1b1c1b] placeholder:text-[#d3c3c0] outline-none transition-all">
+          </div>
+        </div>
+
+        <!-- Button -->
+        <button onclick="doLogin()"
+          class="btn-primary w-full bg-[#c9a6a0] text-[#553b37] font-semibold text-sm tracking-widest uppercase py-4 rounded-full flex items-center justify-center gap-2 group">
+          <span>Iniciar Sesión</span>
+          <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </button>
+      </div>
+
+      <!-- Divider + Register -->
+      <div class="flex flex-col items-center space-y-4 pt-2">
+        <button class="text-[#6b5b56] hover:text-[#745853] text-xs font-semibold uppercase tracking-widest transition-colors">
+          ¿Olvidaste tus credenciales?
+        </button>
+        <div class="w-full flex items-center gap-4">
+          <div class="h-px flex-grow bg-[#d3c3c0]/50"></div>
+          <span class="text-[#827472] text-[11px] uppercase tracking-widest">O</span>
+          <div class="h-px flex-grow bg-[#d3c3c0]/50"></div>
+        </div>
+        <p class="text-[#504442] text-sm">
+          ¿No tienes una cuenta?
+          <a href="registro.html" class="text-[#745853] font-bold hover:underline decoration-[#c9a6a0] decoration-2 underline-offset-4">Regístrate</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Toast -->
+<div id="toast" class="toast error"></div>
+
+<!-- Decorative background -->
+<div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+  <div class="absolute top-[-10%] right-[-5%] w-96 h-96 rounded-full bg-[#f3deda] blur-[120px] opacity-30"></div>
+  <div class="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] rounded-full bg-[#d7c2bc] blur-[150px] opacity-20"></div>
+</div>
+
+<script src="isla-data.js"></script>
+<script>
+  // If already logged in, redirect
+  const sess = ISLA.getSession();
+  if (sess) {
+    window.location.href = sess.role === 'admin' ? 'admin.html' : 'explorar.html';
+  }
+
+  function showToast(msg, type='error') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + type;
+    setTimeout(() => t.className = 'toast ' + type, 2800);
+  }
+
+  function doLogin() {
+    const phone  = document.getElementById('phone').value.trim();
+    const cedula = document.getElementById('cedula').value.trim();
+    if (!phone || !cedula) { showToast('Por favor completa todos los campos.'); return; }
+    const result = ISLA.login(phone, cedula);
+    if (result.ok) {
+      window.location.href = result.role === 'admin' ? 'admin.html' : 'explorar.html';
+    } else {
+      showToast('Credenciales incorrectas. Verifica tus datos.');
+    }
+  }
+
+  // Allow Enter key
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+</script>
+</body>
+</html>

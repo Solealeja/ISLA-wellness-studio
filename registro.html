@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crear Cuenta — ISLA Wellness Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<style>
+  body { font-family:'Plus Jakarta Sans',sans-serif; background:#fcf9f7; -webkit-font-smoothing:antialiased; }
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+  .input-field:focus { box-shadow:0 0 0 2px #c9a6a0; }
+  .btn-submit { transition:all .25s; }
+  .btn-submit:hover { background:#745853; color:#fff; transform:translateY(-1px); box-shadow:0 4px 20px rgba(116,88,83,.25); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);} }
+  .fade-up{animation:fadeUp .5s ease both;}
+  .fade-up-2{animation:fadeUp .5s .1s ease both;}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:50px;font-size:14px;font-weight:600;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;}
+  .toast.show{opacity:1;}
+  .toast.error{background:#ba1a1a;color:#fff;}
+  .toast.success{background:#745853;color:#fff;}
+</style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center relative overflow-x-hidden px-5 py-12">
+
+<!-- Decorative blobs -->
+<div class="fixed -top-24 -right-24 w-96 h-96 bg-[#f3deda] opacity-30 rounded-full blur-3xl pointer-events-none"></div>
+<div class="fixed -bottom-24 -left-24 w-96 h-96 bg-[#ffdad4] opacity-20 rounded-full blur-3xl pointer-events-none"></div>
+
+<main class="w-full max-w-[480px] z-10">
+
+  <!-- Header -->
+  <div class="text-center mb-10 fade-up">
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnuGHflH1DVrSq3Mri2UjSPH8f5PFxM5iYDzdOxQ0FZZxOVaFCSVc9QHUyJEe2lkPYCHNV_wwuTVOuoTY5eN8wHNya07LiDjz6fyQH3DBKEewZt_Pf8IctaE4gP_sa_WYokA-TrSDy-bwZERKyT-fu4xDmsw0dxEInozrs_K2F4dQz9a3b6o8DsGSdIyis4SLmkQok2Z1XyOo8g0XehM-MZL6-iSLmnE5G8BJwm3B7ab9jVBsrQ55anOVGwmRThKt06WzSGWo3rOI"
+         alt="ISLA" class="h-12 w-auto object-contain mx-auto mb-6">
+    <h1 class="font-serif text-3xl text-[#745853] mb-1">Crear Cuenta</h1>
+    <p class="text-[#6b5b56] text-sm">Únete a nuestra comunidad de bienestar</p>
+  </div>
+
+  <!-- Form Card -->
+  <div class="bg-white/60 backdrop-blur-md rounded-2xl p-8 shadow-sm border border-[#c9a6a0]/20 fade-up-2">
+    <div class="flex flex-col gap-5">
+
+      <!-- Nombre -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-xs font-semibold text-[#6b5b56] uppercase tracking-widest" for="name">Nombre Completo</label>
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#827472] text-xl">person</span>
+          <input id="name" type="text" placeholder="Ej: Ana García"
+            class="input-field w-full pl-12 pr-4 py-3.5 bg-[#f6f3f1] border-none rounded-xl text-[#1b1c1b] placeholder:text-[#d3c3c0] outline-none transition-all">
+        </div>
+      </div>
+
+      <!-- Teléfono -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-xs font-semibold text-[#6b5b56] uppercase tracking-widest" for="phone">Número de Teléfono</label>
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#827472] text-xl">phone</span>
+          <input id="phone" type="tel" placeholder="0987654321"
+            class="input-field w-full pl-12 pr-4 py-3.5 bg-[#f6f3f1] border-none rounded-xl text-[#1b1c1b] placeholder:text-[#d3c3c0] outline-none transition-all">
+        </div>
+      </div>
+
+      <!-- Cédula -->
+      <div class="flex flex-col gap-1.5">
+        <label class="text-xs font-semibold text-[#6b5b56] uppercase tracking-widest" for="cedula">Número de Cédula</label>
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[#827472] text-xl">badge</span>
+          <input id="cedula" type="text" placeholder="Se usará como contraseña"
+            class="input-field w-full pl-12 pr-4 py-3.5 bg-[#f6f3f1] border-none rounded-xl text-[#1b1c1b] placeholder:text-[#d3c3c0] outline-none transition-all">
+        </div>
+        <p class="text-[10px] text-[#827472] pl-1">Tu cédula se usará para iniciar sesión.</p>
+      </div>
+
+      <!-- Submit -->
+      <button onclick="doRegister()"
+        class="btn-submit mt-2 w-full py-4 bg-[#c9a6a0] text-[#553b37] font-semibold text-sm tracking-widest uppercase rounded-full">
+        Crear Cuenta
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-6 text-center">
+      <a href="index.html" class="text-xs font-semibold text-[#6b5b56] hover:text-[#745853] transition-colors flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-base">arrow_back</span>
+        ¿Ya tienes una cuenta? <span class="font-bold underline decoration-[#c9a6a0] underline-offset-4">Iniciar Sesión</span>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="isla-data.js"></script>
+<script>
+  // Already logged in?
+  const sess = ISLA.getSession();
+  if (sess) window.location.href = sess.role === 'admin' ? 'admin.html' : 'explorar.html';
+
+  function showToast(msg, type='error') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + type;
+    setTimeout(() => t.className = 'toast ' + type, 3000);
+  }
+
+  function doRegister() {
+    const name   = document.getElementById('name').value.trim();
+    const phone  = document.getElementById('phone').value.trim();
+    const cedula = document.getElementById('cedula').value.trim();
+    if (!name || !phone || !cedula) { showToast('Por favor completa todos los campos.'); return; }
+    if (phone.length < 8) { showToast('Número de teléfono inválido.'); return; }
+    if (cedula.length < 6) { showToast('La cédula debe tener al menos 6 caracteres.'); return; }
+
+    const result = ISLA.registerUser(name, phone, cedula);
+    if (result.ok) {
+      showToast('¡Cuenta creada! Iniciando sesión...', 'success');
+      ISLA.login(phone, cedula);
+      setTimeout(() => window.location.href = 'explorar.html', 1200);
+    } else {
+      showToast(result.msg);
+    }
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') doRegister(); });
+</script>
+</body>
+</html>
